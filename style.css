@@ -13,13 +13,13 @@ body {
   background-position: center; /* Centers the image */
   background-repeat: no-repeat; /* Prevents tiling */
   background-attachment: fixed; /* Keeps the image fixed while scrolling */
-  
+  background-color: #7e7e7e;
 }
 
 html {
   scroll-behavior: smooth;
 }
-body {background-image: url("assets/gre.jpeg");;}
+body {background-image: url("");;}
 p {
   color: rgb(0, 0, 0);
 }
@@ -49,7 +49,9 @@ nav {
   list-style: none;
   font-size: 1.5rem;
 }
-
+nav#hamburger-nav{
+  width: 800px;
+}
 a {
   color: rgb(255, 255, 255);
   text-decoration: none;
@@ -71,6 +73,24 @@ a:hover {
 .logo:hover {
   cursor: default;
 }
+
+/*Profile Pic*/
+
+
+/* Sosial media */
+div#socials-container img.icon {
+  width: 50px;
+  height: 50px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+div#socials-container img.icon:hover {
+  transform: scale(1.2) rotate(5deg);
+  box-shadow: 0 0 15px rgba(27, 103, 255, 0.6);
+}
+
+
 
 /* HAMBURGER MENU */
 #desktop-nav, 
@@ -255,7 +275,7 @@ section {
 
 .btn-color-1,
 .btn-color-2 {
-  border: rgb(16, 15, 15) 0.1rem solid;
+  border: rgb(255, 255, 255) 0.1rem solid;
 }
 
 .btn-color-1:hover,
@@ -271,7 +291,7 @@ section {
 
 .btn-color-1:hover {
   background: rgb(161, 159, 159);
-  color: #0b0b0b;
+  color: #f6f6f6;
 }
 .section__text__p2{
   font-size: 1.75rem;
@@ -287,7 +307,7 @@ section {
 
 .btn-color-2:hover {
   background: rgb(161, 159, 159);
-  color: #0b0b0b;
+  color: #f7f5f5;
 }
 
 .btn-container {
@@ -567,6 +587,13 @@ body.chat-open {
   padding: 0;                 /* remove white padding */
   overflow: hidden;           /* prevent inner gaps */
 }
+div.details-container:hover {
+  transform: translateY(-8px) scale(1.03); /* lift effect */
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #00adb5; /* highlight border */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+}
 
   .chat {
       flex: 1;
@@ -651,6 +678,38 @@ body.chat-open {
       }
   }
 }
+/*berkilau*/
+.details-container {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.details-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.details-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-20deg);
+}
+
+.details-container:hover::after {
+  animation: shimmer 0.8s forwards;
+}
+
+@keyframes shimmer {
+  100% {
+    left: 125%;
+  }
+}
 
 /* HTML: <div class="loader"></div> */
 .loader {
@@ -667,3 +726,21 @@ body.chat-open {
 }
 
 
+@media (min-width: 601px) and (max-width: 1024px) {
+  body {
+    font-size: 16px;
+  }
+
+  /* Adjust socials layout */
+  #socials-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  /* Scale down details containers */
+  .details-container {
+    width: 80%;
+    margin: 15px auto;
+  }
+}
