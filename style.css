@@ -264,6 +264,9 @@ section {
   justify-content: center;
   gap: 1rem;
 }
+button.btn.btn-color-2.project-btn{
+  border-color: #f5f5f5;
+}
 
 .btn {
   font-weight: 600;
